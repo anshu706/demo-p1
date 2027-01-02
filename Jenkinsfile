@@ -10,15 +10,15 @@ pipeline {
 
     stages {
         stage('Checkout') {
-            steps {checkout scm}
+            steps { checkout scm }
         }
 
         stage('Compile') {
-            steps {sh 'mkdir -p out && javac -d out src/*.java'}
+            steps { sh 'mkdir -p out && javac -d out src/*.java' }
         }
 
         stage('Test') {
-            steps { s 'java -cp out HelloWorldTest' }
+            steps { sh 'java -cp out HelloWorldTest' }
         }
 
         stage('Package JAR') {
@@ -29,7 +29,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGE_name:$IMAGE_TAG -t $IMAGE_NAME:latest .'
+                sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest .'
             }
         }
 
@@ -44,7 +44,7 @@ pipeline {
     }
 
     post {
-        success { echo "Deployed. Open http://localhost:${HOST_PORT}"}
-        failure { echo "Pipeline failed. Check Console Output."}
+        success { echo "Deployed. Open http://localhost:${HOST_PORT}" }
+        failure { echo "Pipeline failed. Check Console Output." }
     }
 }
